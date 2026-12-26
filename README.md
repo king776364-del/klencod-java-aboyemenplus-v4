@@ -1,2 +1,23 @@
-# klencod-java-aboyemenplus-v4
-Project created by KLENCOD IDE
+# أبو يمن بلاس — Android Native Java
+
+هذه نسخة Android Native مكتوبة بلغة Java وليست موقع WebView. تحتوي على شاشة محادثات، الحالة، المجموعات، شاشة محادثة، تسجيل رسائل صوتية محليًا، شاشات مكالمات صوتية وفيديو عبر طبقة WebRTC، إعدادات، وصفحة تواصل مع المطور محمد الحطامي.
+
+## بيانات التواصل المضافة
+
+تمت إضافة واتساب المطور بالرقم `+967784797820` والبريد `wnx101020@gamel.com`. من الإعدادات يمكن فتح محادثة واتساب، أو موقع الدعم، أو تطبيق البريد الإلكتروني.
+
+## بناء APK عبر GitHub Actions
+
+ارفع محتويات هذا المجلد مباشرة إلى جذر مستودع GitHub. ثم افتح **Actions → Build Java Android APK → Run workflow**. بعد النجاح حمّل Artifact باسم `abu-yemen-plus-java-apk`.
+
+## بناء محلي
+
+```bash
+./gradlew assembleRelease --no-daemon
+```
+
+سيظهر الملف في `app/build/outputs/apk/release/app-release.apk`.
+
+ملاحظة: واجهة المحادثة الحالية Native وتعمل ببيانات تجريبية محلية. ربط تخزين الرسائل والمصادقة الفعلية بقاعدة Supabase يحتاج إضافة طبقة API/SDK لاحقة؛ بيانات Supabase لا تُحفظ داخل Java source.
+
+طبقة WebRTC مضافة للمكالمات، بينما ربط الإشارة الفعلية عبر Supabase Realtime وإعداد TURN يحتاج إدخال بيانات مشروع Supabase وخادم TURN قبل تشغيل مكالمات حقيقية بين جهازين.
